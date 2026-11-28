@@ -3,7 +3,12 @@ name: Testes de Performance k6
 on:
   push:
     branches: [ main ]
+  pull_request:
+    branches: [ main ]
   workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   k6-load-test:
@@ -17,7 +22,7 @@ jobs:
       - name: Configurar Node.js
         uses: actions/setup-node@v4
         with:
-          submodules: recursive
+          node-version: '24'
 
       - name: Instalar dependências e iniciar API
         working-directory: api
@@ -34,7 +39,7 @@ jobs:
       - name: Executar teste de carga k6
         working-directory: k6
         env:
-          BASE_URL: ${{ vars.BASE_URL}}
+          BASE_URL: ${{ vars.BASE_URL }}
           ADMIN_USERNAME: ${{ secrets.ADMIN_USERNAME }}
           ADMIN_PASSWORD: ${{ secrets.ADMIN_PASSWORD }}
           K6_WEB_DASHBOARD: 'true'
@@ -57,3 +62,16 @@ jobs:
         with:
           name: relatorio-k6
           path: k6/relatorio.html
+
+      - name: Preparar relatório para o GitHub Pages
+        if: always()
+        run: |
+          mkdir -p public-report
+          cp k6/relatorio.html public-report/index.html
+
+      - name: Publicar relatório no GitHub Pages
+        if: always()
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./public-report
