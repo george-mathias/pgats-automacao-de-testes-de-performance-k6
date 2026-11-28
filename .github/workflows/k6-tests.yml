@@ -16,7 +16,7 @@ jobs:
       - name: Configurar Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '24'
+          submodules: recursive
 
       - name: Instalar dependências e iniciar API
         working-directory: api
@@ -24,7 +24,7 @@ jobs:
           PORT: 3000
         run: |
           npm ci
-          nohup npm start </dev/null >api.log 2>&1 &
+          nohup npm run start-rest </dev/null >api.log 2>&1 &
           npx --yes wait-on http://localhost:3000 --timeout 30000 || (cat api.log && exit 1)
 
       - name: Instalar k6
