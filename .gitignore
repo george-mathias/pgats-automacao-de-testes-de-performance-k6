@@ -1,6 +1,8 @@
 # local environment variables
 .env
 .actrc
+.vars
+.secrets
 
 # node dependencies
 node_modules/
