@@ -8,7 +8,6 @@ on:
 jobs:
   k6-load-test:
     runs-on: ubuntu-latest
-    environment: qld
 
     steps:
       - name: Baixar código do repositório
@@ -17,13 +16,13 @@ jobs:
       - name: Configurar Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 24
+          node-version: '24'
 
-      - name: Instalar dependências e iniciar a API
+      - name: Instalar dependências e iniciar API
         working-directory: api
         run: |
-          npm install
-          npm start &
+          npm ci
+          nohup npm start </dev/null >api.log 2>&1 &
           npx --yes wait-on tcp:127.0.0.1:3000 --timeout 30000
 
       - name: Instalar k6
@@ -32,13 +31,22 @@ jobs:
       - name: Executar teste de carga k6
         working-directory: k6
         env:
-          PORT: 3000
-          BASE_URL: ${{ vars.BASE_URL }}
+          BASE_URL: ${{ vars.BASE_URL || 'http://localhost:3000' }}
           ADMIN_USERNAME: ${{ secrets.ADMIN_USERNAME }}
           ADMIN_PASSWORD: ${{ secrets.ADMIN_PASSWORD }}
-          K6_WEB_DASHBOARD: true
+          K6_WEB_DASHBOARD: 'true'
           K6_WEB_DASHBOARD_EXPORT: relatorio.html
-        run: k6 run test-stages-thresholds-api-pets.js
+        run: |
+          k6 run \
+            -e BASE_URL="$BASE_URL" \
+            -e ADMIN_USERNAME="$ADMIN_USERNAME" \
+            -e ADMIN_PASSWORD="$ADMIN_PASSWORD" \
+            test-stages-thresholds-api-pets.js
+
+      - name: Exibir logs da API em caso de falha
+        if: failure()
+        working-directory: api
+        run: cat api.log || true
 
       - name: Guardar relatório HTML como artefacto
         if: always()
