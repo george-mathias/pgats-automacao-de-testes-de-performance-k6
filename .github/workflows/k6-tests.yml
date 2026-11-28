@@ -25,7 +25,7 @@ jobs:
         run: |
           npm ci
           nohup node rest/server.js </dev/null >api.log 2>&1 &
-          npx --yes wait-on http://localhost:3000 --timeout 30000 || (cat api.log && exit 1)
+          npx --yes wait-on tcp:localhost:3000 --timeout 30000 || (cat api.log && exit 1)
 
       - name: Instalar k6
         uses: grafana/setup-k6-action@v1
