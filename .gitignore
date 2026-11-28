@@ -1,0 +1,10 @@
+# local environment variables
+.env
+.actrc
+
+# node dependencies
+node_modules/
+
+# tests reports
+relatorio.html
+results.json

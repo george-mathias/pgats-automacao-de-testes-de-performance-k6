@@ -1,0 +1,46 @@
+name: Testes de Performance k6
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  k6-load-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Baixar código do repositório
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Instalar dependências e iniciar a API
+        working-directory: ./api
+        run: |
+          npm install
+          npm start &
+          npx wait-on http://localhost:3000 --timeout 30000
+
+      - name: Instalar k6
+        uses: grafana/setup-k6-action@v1
+
+      - name: Executar teste de carga k6
+        working-directory: ./k6
+        env:
+          BASE_URL: http://localhost:3000
+          ADMIN_USERNAME: ${{ secrets.ADMIN_USERNAME }}
+          ADMIN_PASSWORD: ${{ secrets.ADMIN_PASSWORD }}
+          K6_WEB_DASHBOARD: true
+          K6_WEB_DASHBOARD_EXPORT: relatorio.html
+        run: k6 run test-stages-thresholds-api-pets.js
+
+      - name: Guardar relatório HTML como artefacto
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: relatorio-k6
+          path: k6/relatorio.html
