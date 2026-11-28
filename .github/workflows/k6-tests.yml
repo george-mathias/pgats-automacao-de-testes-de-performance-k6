@@ -19,7 +19,7 @@ jobs:
           node-version: 24
 
       - name: Instalar dependências e iniciar a API
-        working-directory: ./api
+        working-directory: api
         run: |
           npm install
           npm start &
@@ -29,7 +29,7 @@ jobs:
         uses: grafana/setup-k6-action@v1
 
       - name: Executar teste de carga k6
-        working-directory: ./k6
+        working-directory: k6
         env:
           PORT: 3000
           BASE_URL: http://localhost:3000
