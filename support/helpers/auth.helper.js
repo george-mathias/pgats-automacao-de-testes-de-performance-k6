@@ -21,5 +21,5 @@ export function loginAdmin() {
     'login status is 200': (r) => r.status === 200,
   })
 
-  return { token: res.json('token') }
+  return res.json('token')
 }

@@ -34,7 +34,7 @@ export default function (data) {
     const params = {
         headers: {
             'Content-Type': 'application/json',
-            'Authorization': `Bearer ${data.token}`
+            'Authorization': `Bearer ${data}`
         }
     }
 
@@ -45,5 +45,3 @@ export default function (data) {
     })
     sleep(1)
 }
-
-// TEARDOWN
