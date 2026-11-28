@@ -24,7 +24,7 @@ jobs:
           PORT: 3000
         run: |
           npm ci
-          nohup npm run start-rest </dev/null >api.log 2>&1 &
+          nohup node rest/server.js </dev/null >api.log 2>&1 &
           npx --yes wait-on http://localhost:3000 --timeout 30000 || (cat api.log && exit 1)
 
       - name: Instalar k6
