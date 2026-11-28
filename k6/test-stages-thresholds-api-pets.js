@@ -1,7 +1,7 @@
 // INIT
 import http from 'k6/http'
 import { sleep, check } from 'k6'
-import { loginAdmin } from './support/helpers/auth.helper.js'
+import { loginAdmin } from '../support/helpers/auth.helper.js'
 
 export const options = {
     stages: [

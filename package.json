@@ -2,10 +2,10 @@
   "name": "pgats-k6",
   "version": "1.0.0",
   "description": "",
-  "main": "test-stages-thresholds-api-pets.js",
+  "main": "k6/test-stages-thresholds-api-pets.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "test:pets": "dotenv-cli -- k6 run --out \"web-dashboard=period=1s&export=relatorio.html\" test-stages-thresholds-api-pets.js"
+    "test:pets": "dotenv-cli -- k6 run --out \"web-dashboard=period=1s&export=relatorio.html\" k6/test-stages-thresholds-api-pets.js"
   },
   "keywords": [],
   "author": "",
