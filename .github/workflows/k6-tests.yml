@@ -8,6 +8,7 @@ on:
 jobs:
   k6-load-test:
     runs-on: ubuntu-latest
+    environment: qld
 
     steps:
       - name: Baixar código do repositório
